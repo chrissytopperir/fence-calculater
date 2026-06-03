@@ -1,0 +1,69 @@
+# Create a Fence cost calculator
+# Author : Christopper Waas
+# Date 3 th of June 2026
+# Version 1 I think
+# Based off the error checking program
+
+#Make space so we can see my greeting
+print()
+print()
+print()
+print()
+
+def num_check_int(question):
+    error = "Please enter a number or a number that is more than 0\n"
+    while True:
+        try:
+
+            # Answer = float(input(question)) the calculation itself
+            Answer = float(input(question))
+
+            # checks if the users input is more than zero and is not a letter
+            if Answer > 0:
+                return(Answer)
+            else:
+                print(error)
+
+            # EVERTHING SHOULD WORK IF I FIGURE OUT HATS WRONG WITH THIS STUPID VALUE ERROR
+        except ValueError:
+            print(error)
+
+
+print("The wack fence cost calculator which might work.\n")
+print()
+print()
+
+loop = ""
+while loop == "":
+
+    # asks for the width of the fence
+    print("Please enter the width of your fence")
+    width = num_check_int("Width: " )
+    print(width)
+
+    print()
+
+    print("Please enter the length of your fence")
+    # ask for the length of the fence
+    length = num_check_int("Length: ")
+    print(length)
+
+    # Make space because it'll be easier on the eye's unlike these comments
+    print()
+    print()
+
+    cost = num_check_int("Cost / m: ")
+    print(cost)
+
+    # Calculate the cost of the fence
+    fence_cost = (2 * (length + width)) * cost
+
+    # spits out the answer it calculated
+    print(f"The total cost of your fence is ${fence_cost}")
+
+    # asks the user if they wwant to make another calculation
+    loop = input("Press <enter> if you wish to make another calculation or any key to quit.")
+    print()
+
+    # thank them yeah
+    print("Thank you for using the Fence Cost calculator.")
